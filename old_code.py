@@ -1,5 +1,7 @@
 # scraper 
 
+# extract
+
  # titles = [
 #     el.get_attribute("title")
 #     for el in page.query_selector_all("li.filter_target")
@@ -25,3 +27,6 @@
 # page.goto(https://fastfoodnutrition.org/panera-bread/bacon-egg-cheese-sandwich)
 
 # tables = pd.read_html(page.content())
+
+
+# transform

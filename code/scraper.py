@@ -64,32 +64,25 @@ def extract(playwright: Playwright) -> None:
     print("Menu data extracted and saved to data folder.")
     return None
 
-    
-  
 
+def transform(playwright: Playwright, menu_file: str) -> None:
+    """
+    This function will transform the extracted data into a more usable format.
+    """
 
-
-
-# def transform(playwright: Playwright, menu_file: str) -> None:
-#     """
-#     This function will transform the extracted data into a more usable format.
-#     """
-#     headings = page.query_selector_all("h2")
-#         for heading in headings:
-#             titles = heading.query_selector("li.filter_target").get_attribute("title")        
-#             for title in titles:
-#                 page.goto(f"{url}/{title}")
-#                 title = title
-#                 category = heading.inner_text()
-#                 calories = page.query_selector(calorie_selector).inner_text()
-#                 fat = page.query_selector(fat_selector).inner_text()
-#                 fiber = page.query_selector(fiber_selector).inner_text()
-#                 sugars = page.query_selector(sugars_selector).inner_text()
-#                 protein = page.query_selector(protein_selector).inner_text()
+            titles = heading.query_selector("li.filter_target").get_attribute("title")        
+            for title in titles:
+                page.goto(f"{url}/{title}")
+                title = title
+                category = heading.inner_text()
+                calories = page.query_selector(calorie_selector).inner_text()
+                fat = page.query_selector(fat_selector).inner_text()
+                fiber = page.query_selector(fiber_selector).inner_text()
+                sugars = page.query_selector(sugars_selector).inner_text()
+                protein = page.query_selector(protein_selector).inner_text()
                 
 
 
-# browser.close()
 
 
 
