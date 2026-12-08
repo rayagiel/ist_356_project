@@ -14,7 +14,7 @@ html:
   use_repository_button: true
 
 repository:
-  url: https://github.com/rayagiel/REPO-NAME
+  url: https://github.com/rayagiel/ist_356_project
   branch: main
 
 sphinx:
