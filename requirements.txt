@@ -1,15 +1,9 @@
-pytest
 streamlit
-ipywidgets
-pillow
 pandas
 requests
-fastapi[all]
-pytest-playwright
 playwright
 seaborn
 geopandas[all]
-mapclassify
 folium
 streamlit-folium
 python-dotenv
