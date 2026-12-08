@@ -1,7 +1,6 @@
 # Jupyter Book configuration. See https://jupyterbook.org/customize/config.html
-title: "Programming Techniques for Data Analytics"
-author: YOUR NAME
-
+title: "Panera Menu Analysis for Workout Meals"
+author: Ria Yagielski
 execute:
   execute_notebooks: "off"
 
