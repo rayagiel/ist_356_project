@@ -1,0 +1,40 @@
+# Jupyter Book configuration. See https://jupyterbook.org/customize/config.html
+title: "Programming Techniques for Data Analytics"
+author: YOUR NAME
+
+execute:
+  execute_notebooks: "off"
+
+parse:
+  myst_enable_extensions:
+    - colon_fence
+    - linkify
+
+html:
+  use_issues_button: false
+  use_repository_button: true
+
+repository:
+  url: https://github.com/rayagiel/REPO-NAME
+  branch: main
+
+sphinx:
+  config:
+    html_js_files:
+      - https://cdn.plot.ly/plotly-2.35.2.min.js
+    html_codeblock_linenos_style: inline
+    nb_number_source_lines: true
+    html_extra_path:
+      - _extra
+
+exclude_patterns:
+  - "**/solutions/**"
+  - "dev/**"
+  - "_build/**"
+  - "_extra/**"
+  - ".pytest_cache/**"
+  - "**/.pytest_cache/**"
+  - "**/__pycache__/**"
+  - "CLAUDE.md"
+  - "TODO.md"
+  - "readme.md"
