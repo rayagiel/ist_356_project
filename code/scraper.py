@@ -13,6 +13,7 @@ This will also compile a list of all panera bread locations across the united st
  
 """
 
+from fileinput import filename
 from importlib.resources import files
 
 from playwright.sync_api import Playwright, sync_playwright, expect
@@ -71,7 +72,7 @@ def extract(playwright: Playwright) -> list[str]:
 
 def transform(playwright: Playwright, menu_file: list[str]) -> list[dict]:
     """
-    This function will transform the extracted data into a more usable format.
+    This function will transform the extracted data from 207 html files into list of dictionaries with a dictionary for each item on the menu.
     """
     browser = playwright.chromium.launch(headless=True)
     context = browser.new_context(java_script_enabled=False)
@@ -104,6 +105,16 @@ def transform(playwright: Playwright, menu_file: list[str]) -> list[dict]:
     browser.close()
     return result
 
+def load(data:list[dict], filename:str="panera_menu.csv"):
+    """
+    This function will load the transformed data into a csv file. This will save the data to a csv file in the data folder. 
+    If the file already exists, it will be overwritten.
+    """
+    os.makedirs("data", exist_ok=True)  # creates data/ if missing
+    path = os.path.join("data", filename)
+    df = pd.DataFrame(data)
+    df.to_csv(path, index=False)
+    print(f"Data loaded to {path}")
 
 
 
@@ -111,4 +122,5 @@ if __name__ == "__main__":
     with sync_playwright() as playwright:
         items = extract(playwright) 
         rows = transform(playwright, items)
+        load(rows, "panera_menu.csv")
         print(rows[1])
